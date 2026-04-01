@@ -1,0 +1,89 @@
+.content {
+    background-image: linear-gradient(to right, #F8CACF,  #D5A8F2)  !important;
+}
+aside.main-sidebar.sidebar-dark-primary {
+    background-color: #EED5FB !important;
+}
+
+aside.main-sidebar.sidebar-dark-primary .nav-sidebar .nav-link i {
+    color: #C174F2 !important;
+}
+
+aside.main-sidebar.sidebar-dark-primary .nav-sidebar .nav-link p,
+.user-panel .info a,
+.card-body a  {
+    color: rgb(21, 13, 22) !important;
+}
+
+/* Style pour le lien ACTIF (la page actuelle) */
+aside.main-sidebar.sidebar-dark-primary .nav-sidebar .nav-link.active {
+    background-color: #F18585 !important;
+}
+
+aside.main-sidebar.sidebar-dark-primary .nav-sidebar .nav-link:hover {
+    background-color: #D5A8F2 !important;
+}
+
+aside.main-sidebar.sidebar-dark-primary .nav-header,
+.brand-link .brand-text,
+.navbar .nav-item .nav-link{
+    color: rgb(21, 13, 22) !important;
+    font-weight: bold !important;
+}
+
+.navbar .nav-item .nav-link:hover {
+    color: #F8CACF !important;
+}
+
+.brand-link .brand-text:hover,
+.user-panel .info a:hover,
+.card-body a:hover {
+    color: #F18585 !important;
+}
+
+.card-body {
+    background-color: #D5A8F2!important;
+}
+
+/* base.html */
+.nav-sidebar-custom {
+    padding: 5px 10px;
+}
+.nav-sidebar-custom .nav-link {
+    color: #fff;
+    padding: 8px 12px;
+    background-image: linear-gradient(to right, #F8CACF, #EED5FB);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.nav-sidebar-custom .nav-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.nav-sidebar-custom i {
+    margin-right: 8px;
+    font-size: 0.9rem;
+}
+
+/* index.html */
+.dashboard-container {
+    padding: 20px;
+    margin-bottom: 30px;
+}
+.card {
+    margin-bottom: 20px;
+    box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2);
+}
+.card-body {
+    padding: 20px;
+}
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}

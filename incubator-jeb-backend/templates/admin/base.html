@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/admin_custom.css' %}">
+{% endblock %}
+
+{% block sidebar %}
+    <div class="nav-sidebar-custom">
+        <a href="http://localhost:3000/homepage" class="nav-link" target="_blank">
+            <i class="fas fa-home"></i>
+            <span>Back to Website</span>
+        </a>
+    </div>
+    {{ block.super }}
+{% endblock %}

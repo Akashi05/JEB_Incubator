@@ -1,0 +1,86 @@
+<!-- templates/admin/index.html -->
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/admin_custom.css' %}">
+{% endblock %}
+
+{% block content_title %}
+    <h1>Dashboard</h1>
+    {{ block.super }}
+{% endblock %}
+
+{% block content %}
+    <!-- Ajout d'un conteneur principal avec largeur maximale -->
+    <div class="container-fluid dashboard-container">
+        <div class="row">
+            <!-- Modification des colonnes pour prendre plus d'espace -->
+            <div class="col-md-6">
+                <div class="card card-primary card-outline h-100">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="far fa-chart-bar"></i> Startups by sector</h3>
+                    </div>
+                    <div class="card-body" style="height: 400px;">
+                        <canvas id="startupsBySectorChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-danger card-outline h-100">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="far fa-chart-bar"></i> Users by role</h3>
+                    </div>
+                    <div class="card-body" style="height: 400px;">
+                        <canvas id="usersByRoleChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{ block.super }}
+{% endblock %}
+
+{% block extrajs %}
+    {{ block.super }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    {{ chart_data|json_script:"chart-data" }}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = JSON.parse(document.getElementById('chart-data').textContent);
+
+            new Chart(document.getElementById('startupsBySectorChart'), {
+                type: 'radar',
+                data: {
+                    labels: data.startup_labels,
+                    datasets: [{
+                        data: data.startup_values,
+                        backgroundColor: ['#28a745', '#007bff', '#ffc107', '#dc3545', '#17a2b8', '#ffd146ff', '#77ff97ff'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            new Chart(document.getElementById('usersByRoleChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: data.user_labels,
+                    datasets: [{
+                        data: data.user_values,
+                        backgroundColor: ['#007bff', '#ffc107', '#dc3545', '#17a2b8'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        });
+    </script>
+{% endblock %}
